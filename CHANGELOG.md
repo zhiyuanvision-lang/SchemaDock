@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.1.0 (2026-12-09)
+
+- Initial release of **Database GUI, ER Diagram & SQL Guard · SchemaDock** across VS Code, Open VSX, Cursor, Claude Code, Codex, DeepSeek Harness (`dsh-schemadock`), Google Antigravity, and npm (`schemadock-mcp`).
+- Multi-dialect schema parser for SQLite / PostgreSQL / MySQL DDL (`.sql`), Prisma (`schema.prisma`), and Drizzle ORM (`.ts`).
+- Deterministic migration risk shield scoring `0..100` across 6 rules (`DROP_TABLE`, `DROP_COLUMN`, `TYPE_NARROWING`, `NOT_NULL_WITHOUT_DEFAULT`, `UNINDEXED_FOREIGN_KEY`, `UNBOUNDED_UPDATE_DELETE`) with expand-and-contract SQL plans.
+- In-memory `node:sqlite` savepoint dry-run engine (`SAVEPOINT schemadock_dryrun ... ROLLBACK`) with `affectedRows`, before/after row diffs, and `EXPLAIN QUERY PLAN` scan warnings.
+- FK-topological deterministic seed generator (`zh` / `en`) and interactive bilingual Studio UI.

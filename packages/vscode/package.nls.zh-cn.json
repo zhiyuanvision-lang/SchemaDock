@@ -1,0 +1,18 @@
+{
+  "displayName": "数据库 ER 图与 SQL 沙箱 · SchemaDock",
+  "description": "本地数据库 ER 图、迁移风险审计与 SQLite 事务沙箱：一键解析 SQL/Prisma/Drizzle 生成交互式 ER 图，0-100 分迁移护盾与 Savepoint 零污染试跑，数据不出本机。",
+  "schemadock.openStudio.title": "SchemaDock: 打开 ER 图与 SQL 安全沙箱工作台",
+  "schemadock.auditActiveFile.title": "SchemaDock: 审计当前迁移 SQL 文件风险",
+  "schemadock.rateExtension.title": "SchemaDock: 五星好评鼓励 ⭐",
+  "walkthrough.title": "30 秒上手 SchemaDock 数据库 ER 图与 SQL 事务沙箱",
+  "walkthrough.description": "纯本地解析 SQL/Prisma/Drizzle 表结构，0-100 分拦截高危迁移，并在自动回滚的 node:sqlite Savepoint 中安全试跑。",
+  "walkthrough.stepInspect.title": "1. 一键解析 SQL / Prisma / Drizzle 生成交互式 ER 图",
+  "walkthrough.stepInspect.description": "自动识别项目内 .sql、schema.prisma 与 Drizzle ORM 表定义，呈现主键、外键关联与索引覆盖状态。",
+  "walkthrough.stepInspect.media": "walkthroughs/step-inspect.zh-cn.md",
+  "walkthrough.stepAudit.title": "2. 上线前 0-100 分迁移风险护盾",
+  "walkthrough.stepAudit.description": "精准拦截删表删列、类型收窄、无默认值非空列、无索引外键与无 WHERE 更新删除，输出 Expand-and-Contract 改造方案。\n[审计当前文件](command:schemadock.auditActiveFile)",
+  "walkthrough.stepAudit.media": "walkthroughs/step-audit.zh-cn.md",
+  "walkthrough.stepDryrun.title": "3. Savepoint 自动回滚沙箱与 EXPLAIN 扫描诊断",
+  "walkthrough.stepDryrun.description": "基于拓扑有序测试数据在 SAVEPOINT schemadock_dryrun 中试跑 SQL，查看前后行级 Diff 与全表扫描告警。\n[打开 SchemaDock 工作台](command:schemadock.openStudio)",
+  "walkthrough.stepDryrun.media": "walkthroughs/step-dryrun.zh-cn.md"
+}

@@ -1,0 +1,18 @@
+{
+  "displayName": "Database GUI, ER & SQL Guard · SchemaDock",
+  "description": "Local database GUI, ER diagram, migration risk audit (0-100 score), and SQLite savepoint dry-run sandbox for SQL DDL, Prisma, and Drizzle ORM across Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
+  "schemadock.openStudio.title": "SchemaDock: Open ER Diagram & SQL Guard Studio",
+  "schemadock.auditActiveFile.title": "SchemaDock: Audit Active Migration SQL",
+  "schemadock.rateExtension.title": "SchemaDock: Rate 5 Stars ⭐",
+  "walkthrough.title": "Get Started with SchemaDock ER & SQL Sandbox in 30s",
+  "walkthrough.description": "Visualize SQL/Prisma/Drizzle ER diagrams, catch destructive migrations, and dry-run SQL in a rolled-back node:sqlite savepoint.",
+  "walkthrough.stepInspect.title": "1. Parse SQL, Prisma & Drizzle into an Interactive ER Graph",
+  "walkthrough.stepInspect.description": "Inspect any .sql, schema.prisma, or Drizzle ORM table file to render PK/FK constraints, indexes, and relation edges locally.",
+  "walkthrough.stepInspect.media": "walkthroughs/step-inspect.en.md",
+  "walkthrough.stepAudit.title": "2. Audit Migrations (0-100 Score) Before Deploy",
+  "walkthrough.stepAudit.description": "Detect DROP_TABLE, DROP_COLUMN, TYPE_NARROWING, NOT_NULL_WITHOUT_DEFAULT, UNINDEXED_FOREIGN_KEY, and UNBOUNDED_UPDATE_DELETE with expand-and-contract SQL.\n[Audit Active File](command:schemadock.auditActiveFile)",
+  "walkthrough.stepAudit.media": "walkthroughs/step-audit.en.md",
+  "walkthrough.stepDryrun.title": "3. Dry-Run SQL Inside a Rolled-Back Savepoint",
+  "walkthrough.stepDryrun.description": "Test DML/DDL against FK-topological seed data inside SAVEPOINT schemadock_dryrun, inspect row diffs and EXPLAIN QUERY PLAN warnings.\n[Open SchemaDock Studio](command:schemadock.openStudio)",
+  "walkthrough.stepDryrun.media": "walkthroughs/step-dryrun.en.md"
+}

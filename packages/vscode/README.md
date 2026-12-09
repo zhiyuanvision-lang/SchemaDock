@@ -1,0 +1,24 @@
+# Database GUI, ER Diagram & SQL Guard · SchemaDock
+
+**Local database GUI, ER diagram, migration risk audit (0-100 score), and SQLite savepoint dry-run sandbox for SQL DDL, Prisma, and Drizzle ORM across Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.**
+
+SchemaDock keeps database inspection, migration auditing, and SQL testing 100% on your machine using Node.js built-in `node:sqlite` — no cloud uploads, no external database credentials, and no native C++ addons.
+
+## Features
+
+- **Interactive ER Diagram**: Parses SQLite/PostgreSQL/MySQL `.sql`, Prisma `schema.prisma`, and Drizzle ORM `.ts` into tables, columns, PK/FK constraints, indexes, and SVG relation edges.
+- **Migration Risk Shield (`0..100`)**: Flags `DROP_TABLE`, `DROP_COLUMN`, `TYPE_NARROWING`, `NOT_NULL_WITHOUT_DEFAULT`, `UNINDEXED_FOREIGN_KEY`, and `UNBOUNDED_UPDATE_DELETE` with expand-and-contract SQL plans.
+- **Savepoint Dry-Run Sandbox**: Executes candidate SQL/DML inside `SAVEPOINT schemadock_dryrun ... ROLLBACK`, returning `affectedRows`, before/after row diffs, and `EXPLAIN QUERY PLAN` full-scan warnings.
+- **FK-Topological Seed Generator**: Deterministic parent-first `INSERT` SQL and JSON rows (`zh` / `en`).
+
+## Commands
+
+- **SchemaDock: Open ER Diagram & SQL Guard Studio** (`schemadock.openStudio`)
+- **SchemaDock: Audit Active Migration SQL** (`schemadock.auditActiveFile`)
+- **SchemaDock: Rate 5 Stars ⭐** (`schemadock.rateExtension`)
+
+## Privacy & Pricing
+
+- 100% local schema parsing and `node:sqlite` execution; schemas and queries never leave your computer.
+- 7-day full free trial, then one-time Pro purchase (¥59.9 / $29.9, no subscription).
+- Documentation: https://zhiyuanv.com/schemadock.html · Privacy Policy: https://zhiyuanv.com/software.html#schemadock-privacy

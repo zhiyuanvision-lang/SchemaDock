@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "schemadock": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "schemadock-mcp@0.1.0",
+        "mcp"
+      ]
+    }
+  }
+}

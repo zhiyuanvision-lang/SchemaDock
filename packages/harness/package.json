@@ -1,0 +1,83 @@
+{
+  "name": "dsh-schemadock",
+  "version": "0.1.0",
+  "description": "Local database GUI, ER diagram, migration risk audit (0-100 score), and SQLite savepoint dry-run sandbox for SQL DDL, Prisma, and Drizzle ORM across Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
+  "homepage": "https://zhiyuanv.com/schemadock.html",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhiyuanvision-lang/SchemaDock.git",
+    "directory": "packages/harness"
+  },
+  "author": "Zhiyuan Vision (北京智元视界科技有限公司)",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "database",
+    "sql",
+    "er diagram",
+    "schema",
+    "migration",
+    "sqlite",
+    "postgres",
+    "mysql",
+    "prisma",
+    "drizzle",
+    "database gui",
+    "sql sandbox",
+    "savepoint",
+    "explain query plan",
+    "seed data",
+    "bytebase",
+    "tableplus",
+    "prisma studio",
+    "mcp",
+    "cursor",
+    "claude code",
+    "codex",
+    "deepseek",
+    "vscode",
+    "数据库",
+    "ER图",
+    "SQL沙箱",
+    "迁移审计",
+    "schemadock"
+  ],
+  "type": "module",
+  "engines": {
+    "dsh": ">=0.2.0-0 <1.0.0"
+  },
+  "exports": {
+    ".": "./host.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "host.js",
+    "client.js",
+    "bin",
+    "web",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "LICENSE.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}

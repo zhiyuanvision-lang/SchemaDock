@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="60%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="54.5" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3"/>
+
+  <!-- Two linked ER table nodes -->
+  <rect x="44" y="54" width="76" height="62" rx="10" fill="url(#card)"/>
+  <rect x="44" y="54" width="76" height="18" rx="10" fill="#0F766E" opacity="0.22"/>
+  <line x1="56" y1="86" x2="108" y2="86" stroke="#0F766E" stroke-width="6" stroke-linecap="round"/>
+  <line x1="56" y1="102" x2="96" y2="102" stroke="#64748B" stroke-width="6" stroke-linecap="round"/>
+
+  <rect x="136" y="138" width="76" height="62" rx="10" fill="url(#card)"/>
+  <rect x="136" y="138" width="76" height="18" rx="10" fill="#0369A1" opacity="0.22"/>
+  <line x1="148" y1="170" x2="200" y2="170" stroke="#0369A1" stroke-width="6" stroke-linecap="round"/>
+  <line x1="148" y1="186" x2="188" y2="186" stroke="#64748B" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Relation edge + safety shield badge -->
+  <path d="M120 85 C154 85, 102 168, 136 168" fill="none" stroke="#FDE047" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="128" cy="128" r="22" fill="#0F172A" stroke="#FDE047" stroke-width="5"/>
+  <path d="M119 128 L125 134 L138 121" fill="none" stroke="#4ADE80" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
