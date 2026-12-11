@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (2026-12-11)
+
+- New store title "ER Diagram & SQL Migration Risk · SchemaDock", with a description and search keywords picked by what people type in each store.
+- Refreshed demo GIFs and social preview.
+- The dry-run sandbox can no longer write to your real database: attached databases and transaction control are refused.
+
 ## 0.1.0 (2026-12-09)
 
 - Initial release of **Database GUI, ER Diagram & SQL Guard · SchemaDock** across VS Code, Open VSX, Cursor, Claude Code, Codex, DeepSeek Harness (`dsh-schemadock`), Google Antigravity, and npm (`schemadock-mcp`).

@@ -4,5 +4,5 @@
     "zhiyuanvision-lang"
   ],
   "name": "schemadock-mcp",
-  "description": "100% local database GUI, ER diagram parser (SQL DDL, Prisma, Drizzle ORM), migration risk shield (0-100 score + expand-and-contract SQL), node:sqlite SAVEPOINT dry-run sandbox with EXPLAIN QUERY PLAN warnings, and FK-topological seed generator."
+  "description": "100% local database ER diagram parser (SQL DDL, Prisma, Drizzle ORM), migration risk shield (0-100 score + expand-and-contract SQL), node:sqlite SAVEPOINT dry-run sandbox with EXPLAIN QUERY PLAN warnings, and FK-topological seed generator."
 }

@@ -1,6 +1,6 @@
-# Database GUI, ER Diagram & SQL Guard · SchemaDock
+# ER Diagram & SQL Migration Risk · SchemaDock
 
-Local database GUI, ER diagram parser (SQL DDL, Prisma, Drizzle ORM), deterministic migration risk shield (0–100 safety score + expand-and-contract plans), transactional `node:sqlite` savepoint dry-run sandbox, and FK-topological synthetic seed generator — 100% locally.
+Local database ER diagram parser (SQL DDL, Prisma, Drizzle ORM), deterministic migration risk shield (0–100 safety score + expand-and-contract plans), transactional `node:sqlite` savepoint dry-run sandbox, and FK-topological synthetic seed generator — 100% locally.
 
 ## Documentation & Host Integrations
 

@@ -1,8 +1,6 @@
-# Database GUI, ER Diagram & SQL Guard · SchemaDock
+# ER Diagram & SQL Migration Risk · SchemaDock
 
-[![zhiyuanvision-lang/SchemaDock MCP server](https://glama.ai/mcp/servers/zhiyuanvision-lang/SchemaDock/badges/score.svg)](https://glama.ai/mcp/servers/zhiyuanvision-lang/SchemaDock)
-
-> **Local database GUI, ER diagram, deterministic migration risk shield (0–100 score), and `node:sqlite` savepoint dry-run sandbox for SQL DDL, Prisma, and Drizzle ORM — 100% locally.**
+> **Local database ER diagram, deterministic migration risk shield (0–100 score), and `node:sqlite` savepoint dry-run sandbox for SQL DDL, Prisma, and Drizzle ORM — 100% locally.**
 
 ![SchemaDock Demo](assets/demo-schemadock-en.gif)
 
@@ -37,7 +35,7 @@ npx -y schemadock-mcp@latest install --hosts antigravity
 
 ### VS Code / Cursor / Windsurf / TRAE
 
-Install **Database GUI, ER Diagram & SQL Guard · SchemaDock** (`inkmap.schemadock-vscode`) from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=inkmap.schemadock-vscode) or [Open VSX](https://open-vsx.org/extension/inkmap/schemadock-vscode).
+Install **ER Diagram & SQL Migration Risk · SchemaDock** (`inkmap.schemadock-vscode`) from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=inkmap.schemadock-vscode) or [Open VSX](https://open-vsx.org/extension/inkmap/schemadock-vscode).
 
 ### ChatGPT & OpenAI Codex (Universal Agent Plugin & GitHub Marketplace)
 

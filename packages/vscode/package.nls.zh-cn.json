@@ -1,6 +1,6 @@
 {
-  "displayName": "数据库 ER 图与 SQL 沙箱 · SchemaDock",
-  "description": "本地数据库 ER 图、迁移风险审计与 SQLite 事务沙箱：一键解析 SQL/Prisma/Drizzle 生成交互式 ER 图，0-100 分迁移护盾与 Savepoint 零污染试跑，数据不出本机。",
+  "displayName": "数据库ER图与SQL迁移风险检查 · SchemaDock",
+  "description": "数据库ER图与SQL迁移风险检查：本机把 SQL、Prisma、Drizzle 表结构画成ER图，按 0-100 分查出删列、锁表、外键缺索引等数据库迁移风险，在SQL沙箱里试跑看影响行数，并生成测试数据，数据不出本机。",
   "schemadock.openStudio.title": "SchemaDock: 打开 ER 图与 SQL 安全沙箱工作台",
   "schemadock.auditActiveFile.title": "SchemaDock: 审计当前迁移 SQL 文件风险",
   "schemadock.rateExtension.title": "SchemaDock: 五星好评鼓励 ⭐",

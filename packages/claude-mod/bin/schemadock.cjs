@@ -412,11 +412,11 @@ var require_codegen = __commonJS({
         const rhs = this.rhs === void 0 ? "" : ` = ${this.rhs}`;
         return `${varKind} ${this.name}${rhs};` + _n;
       }
-      optimizeNames(names, constants) {
+      optimizeNames(names, constants2) {
         if (!names[this.name.str])
           return;
         if (this.rhs)
-          this.rhs = optimizeExpr(this.rhs, names, constants);
+          this.rhs = optimizeExpr(this.rhs, names, constants2);
         return this;
       }
       get names() {
@@ -433,10 +433,10 @@ var require_codegen = __commonJS({
       render({ _n }) {
         return `${this.lhs} = ${this.rhs};` + _n;
       }
-      optimizeNames(names, constants) {
+      optimizeNames(names, constants2) {
         if (this.lhs instanceof code_1.Name && !names[this.lhs.str] && !this.sideEffects)
           return;
-        this.rhs = optimizeExpr(this.rhs, names, constants);
+        this.rhs = optimizeExpr(this.rhs, names, constants2);
         return this;
       }
       get names() {
@@ -497,8 +497,8 @@ var require_codegen = __commonJS({
       optimizeNodes() {
         return `${this.code}` ? this : void 0;
       }
-      optimizeNames(names, constants) {
-        this.code = optimizeExpr(this.code, names, constants);
+      optimizeNames(names, constants2) {
+        this.code = optimizeExpr(this.code, names, constants2);
         return this;
       }
       get names() {
@@ -527,12 +527,12 @@ var require_codegen = __commonJS({
         }
         return nodes.length > 0 ? this : void 0;
       }
-      optimizeNames(names, constants) {
+      optimizeNames(names, constants2) {
         const { nodes } = this;
         let i = nodes.length;
         while (i--) {
           const n = nodes[i];
-          if (n.optimizeNames(names, constants))
+          if (n.optimizeNames(names, constants2))
             continue;
           subtractNames(names, n.names);
           nodes.splice(i, 1);
@@ -585,12 +585,12 @@ var require_codegen = __commonJS({
           return void 0;
         return this;
       }
-      optimizeNames(names, constants) {
+      optimizeNames(names, constants2) {
         var _a3;
-        this.else = (_a3 = this.else) === null || _a3 === void 0 ? void 0 : _a3.optimizeNames(names, constants);
-        if (!(super.optimizeNames(names, constants) || this.else))
+        this.else = (_a3 = this.else) === null || _a3 === void 0 ? void 0 : _a3.optimizeNames(names, constants2);
+        if (!(super.optimizeNames(names, constants2) || this.else))
           return;
-        this.condition = optimizeExpr(this.condition, names, constants);
+        this.condition = optimizeExpr(this.condition, names, constants2);
         return this;
       }
       get names() {
@@ -613,10 +613,10 @@ var require_codegen = __commonJS({
       render(opts) {
         return `for(${this.iteration})` + super.render(opts);
       }
-      optimizeNames(names, constants) {
-        if (!super.optimizeNames(names, constants))
+      optimizeNames(names, constants2) {
+        if (!super.optimizeNames(names, constants2))
           return;
-        this.iteration = optimizeExpr(this.iteration, names, constants);
+        this.iteration = optimizeExpr(this.iteration, names, constants2);
         return this;
       }
       get names() {
@@ -652,10 +652,10 @@ var require_codegen = __commonJS({
       render(opts) {
         return `for(${this.varKind} ${this.name} ${this.loop} ${this.iterable})` + super.render(opts);
       }
-      optimizeNames(names, constants) {
-        if (!super.optimizeNames(names, constants))
+      optimizeNames(names, constants2) {
+        if (!super.optimizeNames(names, constants2))
           return;
-        this.iterable = optimizeExpr(this.iterable, names, constants);
+        this.iterable = optimizeExpr(this.iterable, names, constants2);
         return this;
       }
       get names() {
@@ -697,11 +697,11 @@ var require_codegen = __commonJS({
         (_b = this.finally) === null || _b === void 0 ? void 0 : _b.optimizeNodes();
         return this;
       }
-      optimizeNames(names, constants) {
+      optimizeNames(names, constants2) {
         var _a3, _b;
-        super.optimizeNames(names, constants);
-        (_a3 = this.catch) === null || _a3 === void 0 ? void 0 : _a3.optimizeNames(names, constants);
-        (_b = this.finally) === null || _b === void 0 ? void 0 : _b.optimizeNames(names, constants);
+        super.optimizeNames(names, constants2);
+        (_a3 = this.catch) === null || _a3 === void 0 ? void 0 : _a3.optimizeNames(names, constants2);
+        (_b = this.finally) === null || _b === void 0 ? void 0 : _b.optimizeNames(names, constants2);
         return this;
       }
       get names() {
@@ -1002,7 +1002,7 @@ var require_codegen = __commonJS({
     function addExprNames(names, from) {
       return from instanceof code_1._CodeOrName ? addNames(names, from.names) : names;
     }
-    function optimizeExpr(expr, names, constants) {
+    function optimizeExpr(expr, names, constants2) {
       if (expr instanceof code_1.Name)
         return replaceName(expr);
       if (!canOptimize(expr))
@@ -1017,14 +1017,14 @@ var require_codegen = __commonJS({
         return items;
       }, []));
       function replaceName(n) {
-        const c = constants[n.str];
+        const c = constants2[n.str];
         if (c === void 0 || names[n.str] !== 1)
           return n;
         delete names[n.str];
         return c;
       }
       function canOptimize(e) {
-        return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names[c.str] === 1 && constants[c.str] !== void 0);
+        return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names[c.str] === 1 && constants2[c.str] !== void 0);
       }
     }
     function subtractNames(names, from) {
@@ -8766,19 +8766,33 @@ function applyPromoEvent(state, id, event, form, now, app) {
 // ../../packages/kit-core/dist/products.generated.js
 var GENERATED_PRODUCTS = [
   { id: "archlens", name: "ArchLens", homeDir: ".archlens" },
-  { id: "bothpage", name: "BothPage", homeDir: ".bothpage" },
+  { id: "bidmatch", name: "BidMatch", homeDir: ".bidmatch" },
+  { id: "bothpage", name: "NoteButler", homeDir: ".bothpage" },
+  { id: "citeproof", name: "CiteProof", homeDir: ".citeproof" },
   { id: "claimdiff", name: "ClaimDiff", homeDir: ".claimdiff" },
+  { id: "cvtailor", name: "CVTailor", homeDir: ".cvtailor" },
   { id: "domcraft", name: "DomCraft", homeDir: ".domcraft" },
+  { id: "exampress", name: "ExamPress", homeDir: ".exampress" },
   { id: "glotgrid", name: "GlotGrid", homeDir: ".glotgrid" },
+  { id: "gradenote", name: "GradeNote", homeDir: ".gradenote" },
   { id: "inkmap", name: "Inkmap", homeDir: ".inkmap" },
+  { id: "invosift", name: "InvoSift", homeDir: ".invosift" },
   { id: "keepfix", name: "KeepFix", homeDir: ".keepfix" },
   { id: "pactpulse", name: "PactPulse", homeDir: ".pactpulse" },
+  { id: "payslice", name: "PaySlice", homeDir: ".payslice" },
+  { id: "plaintone", name: "PlainTone", homeDir: ".plaintone" },
   { id: "planvas", name: "Planvas", homeDir: ".planvas" },
   { id: "proofstage", name: "ProofStage", homeDir: ".proofstage" },
+  { id: "redmast", name: "RedMast", homeDir: ".redmast" },
   { id: "schemadock", name: "SchemaDock", homeDir: ".schemadock" },
+  { id: "scorelens", name: "ScoreLens", homeDir: ".scorelens" },
   { id: "sheetforge", name: "SheetForge", homeDir: ".sheetforge" },
   { id: "shipshield", name: "ShipShield", homeDir: ".shipshield" },
+  { id: "thesisfit", name: "ThesisFit", homeDir: ".thesisfit" },
+  { id: "tokenlid", name: "TokenLid", homeDir: ".tokenlid" },
+  { id: "undovault", name: "UndoVault", homeDir: ".undovault" },
   { id: "warmpass", name: "WarmPass", homeDir: ".warmpass" },
+  { id: "welayout", name: "WeLayout", homeDir: ".welayout" },
   { id: "wiredag", name: "WireDag", homeDir: ".wiredag" }
 ];
 
@@ -10997,7 +11011,7 @@ var import_node_path14 = require("node:path");
 // package.json
 var package_default = {
   name: "schemadock",
-  version: "0.1.0",
+  version: "0.1.1",
   private: true,
   type: "module",
   description: "Local Database GUI, ER Diagram, Migration Risk Shield & SQLite Savepoint Dry-Run Sandbox for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
@@ -11007,12 +11021,12 @@ var package_default = {
   scripts: {
     build: "yunfan-release manifests && node scripts/build.mjs && yunfan-release package",
     "record:gifs": "node scripts/record-demo-gifs.mjs",
-    "package:release": "node /tmp/yunfan-release-run/prebuild-gate.mjs package:release",
+    "package:release": "node scripts/package-release.mjs",
     typecheck: "tsc --noEmit",
     test: "npm run build && node --test test/*.test.ts",
     "test:platform": "node ../../packages/kit-test/bin/yunfan-test.mjs",
-    check: "node /tmp/yunfan-release-run/prebuild-gate.mjs check",
-    "check:claude": "node /tmp/yunfan-release-run/prebuild-gate.mjs check:claude",
+    check: "npm run typecheck && npm test && yunfan-release manifests --check && yunfan-release parity",
+    "check:claude": "yunfan-release check-claude-plugin",
     "verify:release": "yunfan-release verify",
     "test:kit": "npm run check",
     serve: "node dist/bin/schemadock.cjs serve",
@@ -11126,7 +11140,7 @@ function renderDshSkillMarkdown(nodeCommand, installedProgram) {
     "description: Inspect SQL/Prisma/Drizzle schemas as ER graphs, audit migrations (0..100 risk score), dry-run SQL/DML in a rolled-back node:sqlite savepoint sandbox, and generate FK-topological seed data.",
     "---",
     "",
-    "# Database GUI, ER Diagram & SQL Guard \xB7 SchemaDock (DeepSeek Harness)",
+    "# ER Diagram & SQL Migration Risk \xB7 SchemaDock (DeepSeek Harness)",
     "",
     `1. **Inspect Schema**: Run \`${cli} inspect --repo "<workspace>" --json\` to extract tables, FKs, and indexes.`,
     `2. **Audit Migration**: Run \`${cli} audit --migration "<file.sql>" --json\` for risk score (0..100) and expand-and-contract steps.`,
@@ -41895,8 +41909,51 @@ function generateSeedData(schema, options = {}) {
   };
 }
 
-// src/core/sql-sandbox.ts
+// src/core/sandbox-guard.ts
 var import_node_sqlite = require("node:sqlite");
+var BLOCKED_PRAGMAS = /* @__PURE__ */ new Set(["temp_store", "temp_store_directory", "data_store_directory", "soft_heap_limit", "hard_heap_limit"]);
+function openSandbox(locale = "en") {
+  const zh = locale === "zh";
+  const db = new import_node_sqlite.DatabaseSync(":memory:", { allowExtension: false, defensive: true, limits: { attach: 0 } });
+  if (typeof db.setAuthorizer !== "function") {
+    db.close();
+    throw new Error(
+      zh ? `\u5F53\u524D Node ${process.version} \u7684 node:sqlite \u65E0\u6CD5\u9650\u5236 SQL \u8BBF\u95EE\u78C1\u76D8\uFF0C\u4E3A\u4FDD\u62A4\u4F60\u7684\u6570\u636E\u5E93\u6587\u4EF6\uFF0C\u8BD5\u8DD1\u5DF2\u505C\u7528\u3002\u8BF7\u4F7F\u7528 Node 24.10 \u6216\u66F4\u9AD8\u7248\u672C\u3002` : `Dry-run is disabled: node:sqlite in Node ${process.version} cannot block SQL from reaching files on disk. Use Node 24.10 or newer.`
+    );
+  }
+  db.exec("PRAGMA temp_store = MEMORY;");
+  const guard = { db, source: void 0, refusal: void 0 };
+  const deny = (en, cn) => {
+    guard.refusal = zh ? `\u5DF2\u62D2\u7EDD\u8BD5\u8DD1\uFF1A${guard.source} ${cn}` : `Refused: ${guard.source} ${en}`;
+    return import_node_sqlite.constants.SQLITE_DENY;
+  };
+  db.setAuthorizer((action, arg1, arg2) => {
+    if (!guard.source) return import_node_sqlite.constants.SQLITE_OK;
+    if (action === import_node_sqlite.constants.SQLITE_ATTACH || action === import_node_sqlite.constants.SQLITE_DETACH) {
+      return deny(
+        "uses ATTACH / DETACH / VACUUM, which can read or write database files on disk. The sandbox is in-memory only; remove the statement.",
+        "\u91CC\u6709 ATTACH / DETACH / VACUUM\uFF0C\u5B83\u4EEC\u80FD\u8BFB\u5199\u78C1\u76D8\u4E0A\u7684\u6570\u636E\u5E93\u6587\u4EF6\u3002\u6C99\u7BB1\u53EA\u7528\u5185\u5B58\u5E93\uFF0C\u8BF7\u5220\u6389\u8FD9\u7C7B\u8BED\u53E5\u3002"
+      );
+    }
+    if (action === import_node_sqlite.constants.SQLITE_FUNCTION && arg2?.toLowerCase() === "load_extension") {
+      return deny("calls load_extension, which is not allowed in the sandbox.", "\u91CC\u8C03\u7528\u4E86 load_extension\uFF0C\u6C99\u7BB1\u4E0D\u5141\u8BB8\u52A0\u8F7D\u6269\u5C55\u3002");
+    }
+    if (action === import_node_sqlite.constants.SQLITE_PRAGMA && arg2 !== null && BLOCKED_PRAGMAS.has(String(arg1).toLowerCase())) {
+      return deny(`sets PRAGMA ${arg1}, which is not allowed in the sandbox.`, `\u91CC\u8BBE\u7F6E\u4E86 PRAGMA ${arg1}\uFF0C\u6C99\u7BB1\u4E0D\u5141\u8BB8\u3002`);
+    }
+    if (guard.source === "candidateSql" && (action === import_node_sqlite.constants.SQLITE_TRANSACTION || action === import_node_sqlite.constants.SQLITE_SAVEPOINT)) {
+      const verb = action === import_node_sqlite.constants.SQLITE_SAVEPOINT ? "SAVEPOINT / RELEASE / ROLLBACK TO" : arg1;
+      return deny(
+        `contains transaction control (${verb}). The sandbox opens and rolls back its own transaction; remove BEGIN / COMMIT / END / ROLLBACK / SAVEPOINT / RELEASE and retry.`,
+        `\u91CC\u6709\u4E8B\u52A1\u63A7\u5236\u8BED\u53E5\uFF08${verb}\uFF09\u3002\u4E8B\u52A1\u7531\u6C99\u7BB1\u81EA\u5DF1\u5F00\u542F\u5E76\u56DE\u6EDA\uFF0C\u8BF7\u5220\u6389 BEGIN / COMMIT / END / ROLLBACK / SAVEPOINT / RELEASE \u540E\u91CD\u8BD5\u3002`
+      );
+    }
+    return import_node_sqlite.constants.SQLITE_OK;
+  });
+  return guard;
+}
+
+// src/core/sql-sandbox.ts
 function toPlainValue(val) {
   if (typeof val === "bigint") return Number(val);
   if (val instanceof Uint8Array) return `<BLOB ${val.byteLength}B>`;
@@ -42033,7 +42090,7 @@ function dryrunSql(input2) {
   if (!input2.schema && input2.schemaSql?.trim()) {
     graph = parseSchemaSources([{ content: input2.schemaSql }]);
   }
-  const db = new import_node_sqlite.DatabaseSync(":memory:");
+  let guard;
   let statementsExecuted = 0;
   let affectedRows = 0;
   let beforeRows = {};
@@ -42042,126 +42099,111 @@ function dryrunSql(input2) {
   const explainPlan = [];
   const scanWarnings = [];
   try {
+    guard = openSandbox(input2.locale);
+    const { db } = guard;
     db.exec("PRAGMA foreign_keys = ON;");
     if (graph.tables.length > 0) {
+      guard.source = "schemaSql";
       db.exec(graphToSqliteDdl(graph));
     } else if (input2.schemaSql?.trim()) {
+      guard.source = "schemaSql";
       db.exec(input2.schemaSql);
     }
     if (input2.seedSql?.trim()) {
+      guard.source = "seedSql";
       db.exec(input2.seedSql);
     } else if (input2.autoSeed !== false && graph.tables.length > 0) {
       const generated = generateSeedData(graph, {
         rowsPerTable: input2.seedRows ?? 5,
         locale: input2.locale ?? "en"
       });
+      guard.source = "seedSql";
       if (generated.sql.trim()) db.exec(generated.sql);
     }
+    guard.source = void 0;
+    if (db.isTransaction) db.exec("COMMIT;");
     const baseTables = listCurrentTables(db);
     beforeRows = snapshotTables(db, baseTables);
     const candidateStmts = splitSqlStatements(input2.candidateSql);
     db.exec("BEGIN;");
     db.exec("SAVEPOINT schemadock_dryrun;");
-    let rolledBackSavepoint = false;
-    try {
-      for (const stmt of candidateStmts) {
-        if (isExplainable(stmt)) {
-          try {
-            const planRows = db.prepare(`EXPLAIN QUERY PLAN ${stmt}`).all();
-            for (const step of planRows) {
-              const detail = String(step.detail ?? "");
-              const scanMatch = /^SCAN\s+([^\s(]+)/i.exec(detail);
-              const isFullScan = Boolean(scanMatch);
-              explainPlan.push({
-                id: Number(step.id),
-                parent: Number(step.parent),
-                detail,
-                isFullScan,
-                ...scanMatch && { table: scanMatch[1] }
-              });
-              if (isFullScan) {
-                scanWarnings.push(`Full table scan detected (${detail}) on statement: ${stmt.slice(0, 90)}`);
-              }
-            }
-          } catch {
-          }
-        }
-        if (isQueryStatement(stmt)) {
-          const prepared = db.prepare(stmt);
-          const rows = prepared.all().map(toPlainRow);
-          const columns = rows.length > 0 ? Object.keys(rows[0]) : prepared.columns().map((c) => c.name);
-          queryResults.push({ sql: stmt, columns, rows: rows.slice(0, 50) });
-        } else {
-          const info = db.prepare(stmt).run();
-          affectedRows += Number(info.changes ?? 0);
-        }
-        statementsExecuted++;
-      }
-      const currentTables = listCurrentTables(db);
-      afterRows = snapshotTables(db, currentTables);
-      db.exec("ROLLBACK TO schemadock_dryrun;");
-      db.exec("RELEASE schemadock_dryrun;");
-      db.exec("ROLLBACK;");
-      rolledBackSavepoint = true;
-      const rowDiffs = computeRowDiffs(beforeRows, afterRows, graph);
-      return {
-        ok: true,
-        dialect: "sqlite",
-        rolledBack: true,
-        statementsExecuted,
-        affectedRows,
-        beforeRows,
-        afterRows,
-        rowDiffs,
-        queryResults,
-        explainPlan,
-        scanWarnings: [...new Set(scanWarnings)],
-        durationMs: Math.max(0, Date.now() - t0)
-      };
-    } catch (error62) {
-      if (!rolledBackSavepoint) {
+    guard.source = "candidateSql";
+    for (const stmt of candidateStmts) {
+      if (isExplainable(stmt)) {
         try {
-          db.exec("ROLLBACK TO schemadock_dryrun;");
-          db.exec("RELEASE schemadock_dryrun;");
-          db.exec("ROLLBACK;");
+          const planRows = db.prepare(`EXPLAIN QUERY PLAN ${stmt}`).all();
+          for (const step of planRows) {
+            const detail = String(step.detail ?? "");
+            const scanMatch = /^SCAN\s+([^\s(]+)/i.exec(detail);
+            const isFullScan = Boolean(scanMatch);
+            explainPlan.push({
+              id: Number(step.id),
+              parent: Number(step.parent),
+              detail,
+              isFullScan,
+              ...scanMatch && { table: scanMatch[1] }
+            });
+            if (isFullScan) {
+              scanWarnings.push(`Full table scan detected (${detail}) on statement: ${stmt.slice(0, 90)}`);
+            }
+          }
         } catch {
         }
       }
-      return {
-        ok: false,
-        dialect: "sqlite",
-        rolledBack: true,
-        statementsExecuted,
-        affectedRows,
-        beforeRows,
-        afterRows: beforeRows,
-        rowDiffs: [],
-        queryResults,
-        explainPlan,
-        scanWarnings: [...new Set(scanWarnings)],
-        error: error62 instanceof Error ? error62.message : String(error62),
-        durationMs: Math.max(0, Date.now() - t0)
-      };
+      if (isQueryStatement(stmt)) {
+        const prepared = db.prepare(stmt);
+        const rows = prepared.all().map(toPlainRow);
+        const columns = rows.length > 0 ? Object.keys(rows[0]) : prepared.columns().map((c) => c.name);
+        queryResults.push({ sql: stmt, columns, rows: rows.slice(0, 50) });
+      } else {
+        const info = db.prepare(stmt).run();
+        affectedRows += Number(info.changes ?? 0);
+      }
+      statementsExecuted++;
     }
-  } catch (error62) {
+    guard.source = void 0;
+    const currentTables = listCurrentTables(db);
+    afterRows = snapshotTables(db, currentTables);
+    db.exec("ROLLBACK TO schemadock_dryrun;");
+    db.exec("RELEASE schemadock_dryrun;");
+    db.exec("ROLLBACK;");
+    const rowDiffs = computeRowDiffs(beforeRows, afterRows, graph);
     return {
-      ok: false,
+      ok: true,
       dialect: "sqlite",
       rolledBack: true,
       statementsExecuted,
       affectedRows,
       beforeRows,
-      afterRows: beforeRows,
-      rowDiffs: [],
+      afterRows,
+      rowDiffs,
       queryResults,
       explainPlan,
       scanWarnings: [...new Set(scanWarnings)],
-      error: error62 instanceof Error ? error62.message : String(error62),
+      durationMs: Math.max(0, Date.now() - t0)
+    };
+  } catch (error62) {
+    const refusal = guard?.refusal;
+    const refused = refusal !== void 0 || !guard;
+    return {
+      ok: false,
+      ...refused && { refused },
+      dialect: "sqlite",
+      rolledBack: !refused,
+      statementsExecuted: refused ? 0 : statementsExecuted,
+      affectedRows: refused ? 0 : affectedRows,
+      beforeRows,
+      afterRows: beforeRows,
+      rowDiffs: [],
+      queryResults: refused ? [] : queryResults,
+      explainPlan: refused ? [] : explainPlan,
+      scanWarnings: refused ? [] : [...new Set(scanWarnings)],
+      error: refusal ?? (error62 instanceof Error ? error62.message : String(error62)),
       durationMs: Math.max(0, Date.now() - t0)
     };
   } finally {
     try {
-      db.close();
+      guard?.db.close();
     } catch {
     }
   }
@@ -42358,7 +42400,7 @@ ${JSON.stringify(audit)}` }],
     "schemadock_dryrun_sql",
     {
       title: "Dry-Run SQL in Savepoint Sandbox",
-      description: "Execute candidate SQL/DML against an isolated in-memory node:sqlite database inside SAVEPOINT schemadock_dryrun ... ROLLBACK TO schemadock_dryrun, returning affectedRows, before/after row diffs, query results, and EXPLAIN QUERY PLAN scan warnings.",
+      description: "Execute candidate SQL/DML against an isolated in-memory node:sqlite database inside SAVEPOINT schemadock_dryrun ... ROLLBACK TO schemadock_dryrun, returning affectedRows, before/after row diffs, query results, and EXPLAIN QUERY PLAN scan warnings. Transaction control (BEGIN/COMMIT/ROLLBACK/SAVEPOINT) and statements that reach files (ATTACH/DETACH/VACUUM/load_extension) are refused.",
       inputSchema: {
         schemaSql: external_exports.string().optional().describe("Schema DDL, Prisma, or Drizzle source defining the tables."),
         seedSql: external_exports.string().optional().describe("Optional explicit INSERT seed SQL. When omitted and autoSeed is true, FK-ordered seed data is generated automatically."),
@@ -42378,8 +42420,9 @@ ${JSON.stringify(audit)}` }],
           seedRows: args.seedRows,
           locale: args.locale
         });
-        const header = result.ok ? `Dry-run succeeded (rolledBack=true, affectedRows=${result.affectedRows}, diffs=${result.rowDiffs.length}, scanWarnings=${result.scanWarnings.length}).` : `Dry-run failed (rolledBack=true): ${result.error}`;
+        const header = result.ok ? `Dry-run succeeded (rolledBack=true, affectedRows=${result.affectedRows}, diffs=${result.rowDiffs.length}, scanWarnings=${result.scanWarnings.length}).` : result.refused ? `Dry-run did not run. ${result.error}` : `Dry-run failed (rolledBack=true): ${result.error}`;
         return {
+          ...result.refused && { isError: true },
           content: [{ type: "text", text: `${header}
 ${JSON.stringify(result)}` }],
           structuredContent: { ...result }

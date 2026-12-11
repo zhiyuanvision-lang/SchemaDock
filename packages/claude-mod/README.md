@@ -1,4 +1,4 @@
-# Database GUI, ER Diagram & SQL Guard · SchemaDock
+# ER Diagram & SQL Migration Risk · SchemaDock
 
 Full local plugin package for Claude Code (including bundled `bin/schemadock.cjs` and `.mcp.json`).
 

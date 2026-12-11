@@ -3,7 +3,7 @@ name: schemadock
 description: Design and review database schemas, ER diagrams, migration safety checks (0-100 risk scoring + expand-and-contract plans), transactional SQLite savepoint dry-runs, and FK-topological synthetic seed data.
 ---
 
-# Database GUI, ER Diagram & SQL Guard · SchemaDock
+# ER Diagram & SQL Migration Risk · SchemaDock
 
 SchemaDock guides AI coding agents to inspect database schemas systematically, catch destructive migrations before they hit production, and verify candidate SQL/DML safely inside rolled-back savepoints.
 
