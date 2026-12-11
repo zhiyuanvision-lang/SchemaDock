@@ -1,5 +1,7 @@
 # Database GUI, ER Diagram & SQL Guard · SchemaDock
 
+[![zhiyuanvision-lang/SchemaDock MCP server](https://glama.ai/mcp/servers/zhiyuanvision-lang/SchemaDock/badges/score.svg)](https://glama.ai/mcp/servers/zhiyuanvision-lang/SchemaDock)
+
 > **Local database GUI, ER diagram, deterministic migration risk shield (0–100 score), and `node:sqlite` savepoint dry-run sandbox for SQL DDL, Prisma, and Drizzle ORM — 100% locally.**
 
 ![SchemaDock Demo](assets/demo-schemadock-en.gif)
