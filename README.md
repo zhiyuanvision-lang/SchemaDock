@@ -48,12 +48,13 @@ codex plugin marketplace add zhiyuanvision-lang/SchemaDock
 
 ## Example
 
-Inspect a project schema, audit a risky migration, and dry-run candidate SQL inside a rolled-back savepoint from the CLI:
+Inspect a project schema, audit a risky migration, dry-run candidate SQL inside a rolled-back savepoint, and generate FK-ordered seed data from the CLI:
 
 ```bash
 npx -y schemadock-mcp@latest inspect --repo .
 npx -y schemadock-mcp@latest audit --migration migrations/002_drop.sql --schema schema.sql
 npx -y schemadock-mcp@latest dryrun --schema schema.sql --sql "UPDATE orders SET status = 'paid' WHERE id = 1;"
+npx -y schemadock-mcp@latest seed --repo . --rows 5 --locale zh
 npx -y schemadock-mcp@latest serve --open
 ```
 
@@ -99,6 +100,8 @@ Optional environment variables:
 
 - **100% Local**: Zero remote database credentials, zero cloud telemetry on schemas or SQL, zero native C++ addons.
 - **7-Day Free Trial**: Full functionality for 7 days, then one-time Pro purchase (¥59.9 / $29.9, no subscription).
+  - The 7 days start the first time you run a feature (`inspect`, `audit`, `dryrun`, `seed`, an MCP tool call, or a Studio action). `install`, `version`, `--help` and just opening the Studio do not start it. The start time is kept in `SCHEMADOCK_HOME/trial-start` (default `~/.schemadock`; if that folder cannot be written, the system temp folder).
+  - Pricing follows the edition: the China edition shows Chinese and ¥59.9, the international edition English and $29.9. The edition is picked from your computer's time zone and language; set `SCHEMADOCK_LOCALE=zh` or `en` to choose.
 
 ## Links
 

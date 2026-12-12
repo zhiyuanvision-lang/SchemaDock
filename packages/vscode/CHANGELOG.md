@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 (2026-12-12)
+
+- The first paid command says the trial has started. Broken SQL scores as dangerous, and a statement that is not a table scan is not flagged as one.
+
 ## 0.1.1 (2026-12-11)
 
 - New store title "ER Diagram & SQL Migration Risk · SchemaDock", with a description and search keywords picked by what people type in each store.
